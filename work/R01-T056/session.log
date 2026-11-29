@@ -1,0 +1,37 @@
+Interactive Bash session
+Platform: macOS
+Shell: GNU Bash 3.2
+
+1. Reuse the last argument with !$
+
+$ ls /etc/hosts
+/etc/hosts
+
+$ head !$
+$ head /etc/hosts
+[Contents of /etc/hosts displayed]
+
+2. Reuse the previous command's last argument with $_
+
+$ echo $_
+/etc/hosts
+
+3. Show where !$ and $_ differ
+
+$ printf '%s\n' hello > /tmp/r01-demo.txt
+$ printf 'History last word: %s\nPrevious command last argument: %s\n' !$ "$_"
+History last word: /tmp/r01-demo.txt
+Previous command last argument: hello
+
+4. Readline shortcut
+
+Pressed Esc, then .
+Inserted: /etc/hosts
+Executed: head /etc/hosts
+
+5. Automated checks
+
+$ bash work/R01-T056/check.sh
+PASS: $_ works in a non-interactive Bash script.
+PASS: !$ expands in an interactive Bash session.
+All checks passed.
