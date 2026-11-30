@@ -80,10 +80,10 @@ Each `utmpx` record is a fixed-width 400-byte binary struct on 64-bit Linux (`fi
 |---|---|---|---|
 | `last reboot` | `/var/log/wtmp` (historical binary log) | Minute precision (`-F` shows seconds) across multiple historical boots | Shows no boots, only `wtmp begins ...` |
 | `uptime -s` | Kernel `/proc/uptime` + current clock (`procps-ng`) | Second precision (`YYYY-MM-DD HH:MM:SS`) for current boot only | Still prints boot timestamp (`2026-11-30 18:10:46`) |
-| `who -b` | `/run/utmp` (`BOOT_TIME`), or kernel boot info fallback when `utmp` is absent | Minute precision (`Nov 30 18:10`) for current boot only | Still prints boot time (`system boot  Nov 30 18:10`) |
+| `who -b` | `/var/run/utmp` (`BOOT_TIME`), with kernel boot-time fallback in GNU coreutils 9.4+ (`gnulib` `read_utmp`) | Minute precision (`Nov 30 18:10`) for current boot only | In Ubuntu 24.04 (`coreutils 9.4`), `who -b` still prints `system boot ...` even when `/var/run/utmp` is absent (`ENOENT`); passing an explicit empty file (`who -b /var/log/wtmp`) outputs nothing |
 | `journalctl --list-boots` | `systemd-journald` binary journal files | Full timestamps + boot IDs across persisted boots | Unavailable without `systemd` (`journalctl: command not found` in minimal container) |
 
 ### Key takeaways
 - Use `last reboot` when you want **historical** reboots and shutdowns (assuming `/var/log/wtmp` is populated and not yet rotated).
-- Use `uptime -s` or `who -b` when you only need the **current** system's last boot time—both worked even in a minimal container with an empty `/var/log/wtmp` and no `/run/utmp`.
+- Use `uptime -s` or `who -b` when you only need the **current** system's last boot time. Note that `who -b` traditionally depends on `/var/run/utmp` (and outputs nothing on older `who` versions or when given an empty file like `who -b /var/log/wtmp`), whereas GNU coreutils `9.4` on Ubuntu 24.04 falls back to kernel boot time when `/var/run/utmp` is missing (confirmed via `strace`: `/var/run/utmp` returned `ENOENT`, yet `who -b` still printed `system boot  Nov 30 18:10`).
 - Use `journalctl --list-boots` on `systemd`-based hosts with persistent journaling enabled to inspect multiple past boots independently of `/var/log/wtmp`.

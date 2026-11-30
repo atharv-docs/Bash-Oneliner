@@ -84,7 +84,12 @@ fi
 echo "=== Boot-time alternatives ==="
 if command -v uptime >/dev/null 2>&1; then
   if uptime_out="$(uptime -s 2>&1)"; then
-    echo "PASS: uptime -s -> $uptime_out"
+    if [ -n "$uptime_out" ]; then
+      echo "PASS: uptime -s -> $uptime_out"
+    else
+      echo "FAIL: uptime -s produced empty output"
+      failures=$((failures + 1))
+    fi
   else
     echo "INFO: uptime -s unsupported on this platform: $uptime_out"
   fi
@@ -94,9 +99,15 @@ fi
 
 if command -v who >/dev/null 2>&1; then
   if who_out="$(who -b 2>&1)"; then
-    echo "PASS: who -b -> $who_out"
+    if [ -n "$who_out" ]; then
+      echo "PASS: who -b -> $who_out"
+    else
+      echo "FAIL: who -b produced empty output (no boot record found)"
+      failures=$((failures + 1))
+    fi
   else
-    echo "INFO: who -b returned no output or error: $who_out"
+    echo "FAIL: who -b failed: $who_out"
+    failures=$((failures + 1))
   fi
 else
   echo "INFO: who command not found"
