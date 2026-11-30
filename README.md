@@ -2851,6 +2851,9 @@ diff fileA fileB --strip-trailing-cr
 
 ##### Find common/differing lines
 ```bash
+# Use the same locale when sorting and comparing both files.
+export LC_ALL=C
+
 # comm compares two sorted files and prints three tab-separated columns:
 # 1. Lines only in fileA
 # 2. Lines only in fileB
