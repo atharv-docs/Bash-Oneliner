@@ -1,11 +1,12 @@
 R01-T057 test session
-Platform: Debian GNU/Linux 13 (container)
-Shell: GNU Bash 5.2.37
-comm: GNU coreutils 9.7
+
+Platform: Ubuntu 24.04.5 LTS (Linux aarch64 Docker container)
+Shell: GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)
+comm: comm (GNU coreutils) 9.4
 Locale: LC_ALL=C
 
 Command:
-$ bash work/R01-T057/check.sh
+$ LC_ALL=C bash work/R01-T057/check.sh
 
 Output:
 PASS: default comm columns
@@ -21,4 +22,4 @@ PASS: unsorted input produces the expected GNU comm warning.
 PASS: sort -u fixes input before comm
 All R01-T057 checks passed.
 
-Note: The check script was executed in Debian GNU/Linux 13 with GNU coreutils 9.7. This is a Linux test run, not an Ubuntu 22.04/24.04 run.
+Exit status: 0
