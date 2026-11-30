@@ -1,0 +1,16 @@
+R01-T058 evidence status
+
+Platform requirement: Linux (Ubuntu 22.04/24.04, WSL2 or GitHub Codespaces)
+Required tools: GNU find, GNU coreutils, Bats
+
+This file is a run-record template, not a claim that tests have already passed.
+After running:
+  bats work/R01-T058/test.bats
+
+Append the actual terminal output and the output of:
+  uname -a
+  bash --version | head -n 1
+  find --version | head -n 1
+  bats --version
+
+Do not mark the task complete until the tests have been run on the required Linux environment.
