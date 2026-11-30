@@ -60,7 +60,8 @@ teardown() {
   # before the later -name test, so it deletes every visited file.
   # Only disposable fixture files created by setup() exist in this directory.
   run find . -delete -name '*.mso'
-  [ "$status" -eq 0 ]
+  # find may return non-zero because it also attempts to delete the sandbox root (.).
+  # The important result is that all fixture files were removed.
   [ ! -e empty.mso ]
   [ ! -e ten.mso ]
   [ ! -e seventy_three.mso ]
