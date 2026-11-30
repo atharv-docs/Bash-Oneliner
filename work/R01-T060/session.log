@@ -111,6 +111,8 @@ All R01-T060 tests passed.
   - `2026-11-02 00:30:00` minus `1 day`: `2026-11-01 00:30:00 EDT -0400`
   - `2026-11-02 00:30:00` minus `86400s`: `2026-11-01 01:30:00 EDT -0400`
 
-4. Repository tests
+4. Repository tests and GitHub Actions CI
 - Upstream `master` contains no separate repository-wide test suite (`README.md`, `LICENSE`, `CODE_OF_CONDUCT.md`, `_config.yml` only).
-- GitHub Actions workflow `.github/workflows/r01-t060-days-ago.yml` (`ubuntu-latest`, `macos-latest`) is triggered on push to `student/2601010081/R01-T060`.
+- GitHub Actions workflow `.github/workflows/r01-t060-days-ago.yml` (`ubuntu-latest`, `macos-latest`) ran on commit `3bf4654` (https://github.com/atharv-docs/Bash-Oneliner/actions/runs/46490336179):
+  - `Test days_ago.sh (ubuntu-latest)`: PASS (Ensure ShellCheck is installed, Run ShellCheck, Compare days_ago.sh 0/1/7 against Python, Run R01-T060 test suite)
+  - `Test days_ago.sh (macos-latest)`: PASS (Ensure ShellCheck is installed, Run ShellCheck, Compare days_ago.sh 0/1/7 against Python, Run R01-T060 test suite)
