@@ -1,16 +1,21 @@
-R01-T058 evidence status
+R01-T058 test run evidence
 
-Platform requirement: Linux (Ubuntu 22.04/24.04, WSL2 or GitHub Codespaces)
-Required tools: GNU find, GNU coreutils, Bats
+Environment used:
+- Linux x86_64 container
+- GNU Bash 5.2.37
+- GNU findutils 4.10.0
 
-This file is a run-record template, not a claim that tests have already passed.
-After running:
-  bats work/R01-T058/test.bats
+Bats status:
+- Bats is not installed in this execution environment.
+- An attempt to install it through apt timed out.
+- Therefore `bats work/R01-T058/test.bats` has NOT been run here.
 
-Append the actual terminal output and the output of:
-  uname -a
-  bash --version | head -n 1
-  find --version | head -n 1
-  bats --version
+Manual GNU find verification (equivalent command-level checks):
+- Dry run for `-size -74c`: empty.mso, seventy_three.mso, ten.mso (0, 73, 10 bytes).
+- `-size -1k`: empty.mso only (0 bytes).
+- `-size -1024c`: empty.mso, ten.mso, seventy_three.mso, seventy_four.mso, seventy_five.mso (0, 10, 73, 74, 75 bytes).
+- Safe `find . -name '*.mso' -size -74c -delete`: removed only 0, 10, and 73-byte fixtures; preserved 74, 75, and 2000-byte fixtures.
+- Wrong-order `find . -delete -name '*.mso'`: demonstrated in a separate disposable sandbox; all six fixture files were removed.
 
-Do not mark the task complete until the tests have been run on the required Linux environment.
+Manual verification result: PASS.
+Bats automated verification: PENDING. Run `bats work/R01-T058/test.bats` on Ubuntu 22.04/24.04 with Bats installed before treating the assignment's automated-check requirement as complete.
