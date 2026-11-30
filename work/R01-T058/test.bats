@@ -57,11 +57,13 @@ teardown() {
 
 @test "wrong option order is contained inside this disposable sandbox" {
   # Demonstrate the pitfall safely: -delete is an action that evaluates
-  # before the later -name test, so it deletes every visited file.
-  # Only disposable fixture files created by setup() exist in this directory.
+  # before the later -name test, so it deletes every visited file, including non-.mso files.
+  # Only disposable fixture files created in this temp sandbox exist in this directory.
+  touch non_mso.txt
   run find . -delete -name '*.mso'
   # find may return non-zero because it also attempts to delete the sandbox root (.).
-  # The important result is that all fixture files were removed.
+  # The important result is that all fixture files (including non-.mso) were removed.
+  [ ! -e non_mso.txt ]
   [ ! -e empty.mso ]
   [ ! -e ten.mso ]
   [ ! -e seventy_three.mso ]
