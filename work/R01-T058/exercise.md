@@ -13,10 +13,10 @@ The Bats setup creates six files in a fresh temporary directory:
 | seventy_five.mso | 75 bytes |
 | two_thousand.mso | 2000 bytes |
 
-Always inspect the dry-run output before deleting:
+Always inspect the dry-run output before deleting, and include `-type f` so directories named `*.mso` are never matched:
 
 ```bash
-find . -name '*.mso' -size -74c -print
+find . -type f -name '*.mso' -size -74c -print
 ```
 
 Expected matches: `empty.mso`, `ten.mso`, and `seventy_three.mso`. The order printed by find is not guaranteed.

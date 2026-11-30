@@ -18,7 +18,7 @@ teardown() {
 }
 
 @test "dry run lists only the 0, 10 and 73 byte files" {
-  run find . -name '*.mso' -size -74c -print
+  run find . -type f -name '*.mso' -size -74c -print
   [ "$status" -eq 0 ]
   [ "$output" = "$(printf './empty.mso\n./seventy_three.mso\n./ten.mso')" ] || {
     # find traversal order is not guaranteed, so compare sorted output.
@@ -42,9 +42,9 @@ teardown() {
 }
 
 @test "correct delete expression removes only files under 74 bytes" {
-  run find . -name '*.mso' -size -74c -print
+  run find . -type f -name '*.mso' -size -74c -print
   [ "$status" -eq 0 ]
-  run find . -name '*.mso' -size -74c -delete
+  run find . -type f -name '*.mso' -size -74c -delete
   [ "$status" -eq 0 ]
 
   [ ! -e empty.mso ]
@@ -70,4 +70,23 @@ teardown() {
   [ ! -e seventy_four.mso ]
   [ ! -e seventy_five.mso ]
   [ ! -e two_thousand.mso ]
+}
+
+@test "-type f skips directories named *.mso during print and delete" {
+  mkdir dir.mso
+  run find . -name '*.mso' -print
+  [ "$status" -eq 0 ]
+  printf '%s\n' "$output" | grep -qx './dir.mso'
+
+  run find . -type f -name '*.mso' -size -74c -print
+  [ "$status" -eq 0 ]
+  ! printf '%s\n' "$output" | grep -qx './dir.mso'
+
+  run find . -type f -name '*.mso' -size -74c -delete
+  [ "$status" -eq 0 ]
+  [ -d dir.mso ]
+  [ ! -e empty.mso ]
+  [ ! -e ten.mso ]
+  [ ! -e seventy_three.mso ]
+  [ -e seventy_four.mso ]
 }
