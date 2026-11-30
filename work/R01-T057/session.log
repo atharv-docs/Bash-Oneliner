@@ -1,0 +1,24 @@
+R01-T057 test session
+Platform: Debian GNU/Linux 13 (container)
+Shell: GNU Bash 5.2.37
+comm: GNU coreutils 9.7
+Locale: LC_ALL=C
+
+Command:
+$ bash work/R01-T057/check.sh
+
+Output:
+PASS: default comm columns
+PASS: comm -1 suppresses Class A-only column
+PASS: comm -2 suppresses Class B-only column
+PASS: comm -3 suppresses common column
+PASS: Q1: names in both classes
+PASS: Q2: names only in Class A
+PASS: Q3: names only in Class B
+PASS: Q4: names in exactly one class
+PASS: Q5: count of names in both classes
+PASS: unsorted input produces the expected GNU comm warning.
+PASS: sort -u fixes input before comm
+All R01-T057 checks passed.
+
+Note: The check script was executed in Debian GNU/Linux 13 with GNU coreutils 9.7. This is a Linux test run, not an Ubuntu 22.04/24.04 run.
